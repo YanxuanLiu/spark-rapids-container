@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (c) 2022, NVIDIA CORPORATION.
+# Copyright (c) 2022-2023, NVIDIA CORPORATION.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -17,21 +17,22 @@ set -ex
 
 REPO_BASE=${REPO_BASE:-"nvidia"}
 TAG_NAME=${TAG_NAME:-"rapids-4-spark-databricks"}
-VERSION=${VERSION:-"22.10.0"}
+VERSION=${VERSION:-"23.02.0"}
 TAG_VERSION=${TAG_VERSION:-$VERSION}
-CUDA_VERSION=${CUDA_VERSION:-"11.5.1"}
+
+CUDA_VERSION=${CUDA_VERSION:-"11.8.0"}
 CUDA_PKG_VERSION=${CUDA_VERSION%.*}
 CUDA_PKG_VERSION=${CUDA_PKG_VERSION/./-}
+CUDA_QUALIFIER=cuda${CUDA_VERSION%%.*}
 
 DOCKERFILE=${DOCKERFILE:-"Dockerfile"} 
 BASE_JAR_URL=${BASE_JAR_URL:-"https://repo1.maven.org/maven2/com/nvidia/rapids-4-spark_2.12"}
 
 JAR_VERSION=${JAR_VERSION:-$VERSION}
-JAR_FILE=${JAR_FILE:-"rapids-4-spark_2.12-${JAR_VERSION}-cuda11.jar"}
+JAR_FILE=${JAR_FILE:-"rapids-4-spark_2.12-${JAR_VERSION}-$CUDA_QUALIFIER.jar"}
 JAR_URL=${JAR_URL:-"${BASE_JAR_URL}/${VERSION}/${JAR_FILE}"}
 
 DRIVER_CONF_FILE=${DRIVER_CONF_FILE:-"00-custom-spark-driver-defaults.conf"}
-DATABRICKS_RUNTIME_VERSION=${DATABRICKS_RUNTIME_VERSION:-"10.4"}
 
 STAGE=${STAGE:-"with-alluxio"}
 

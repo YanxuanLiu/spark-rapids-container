@@ -1,4 +1,4 @@
-# Copyright (c) 2022, NVIDIA CORPORATION.
+# Copyright (c) 2024, NVIDIA CORPORATION.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -12,8 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: 'signoff check action'
-description: 'check if PR got signed off'
-runs:
-  using: 'docker'
-  image: 'Dockerfile'
+#shs_gcs.yaml
+pvc:
+ enablePVC: false
+ existingClaimName: nfs-pvc
+ eventsDir: “/”
+nfs:
+ enableExampleNFS: false
+ pvName: nfs-pv
+ pvcName: nfs-pvc
+gcs:
+ enableGCS: true
+ secret: history-secrets
+ key: key.json
+ logDirectory: gs://<your gcs bucket path for Spark Event Logs>
+image:
+ repository: <repo>
+ tag: <tag>
